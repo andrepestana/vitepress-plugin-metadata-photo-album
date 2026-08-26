@@ -1,0 +1,6 @@
+:root {
+  --album-grid-min: 13rem;
+  --album-radius: 1rem;
+  --album-gap: 0.85rem;
+  --album-overlay: rgb(18 29 35 / 0.94);
+}

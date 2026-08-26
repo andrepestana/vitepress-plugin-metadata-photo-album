@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.DS_Store
+*.log
+examples/basic/.vitepress/cache
+examples/basic/.vitepress/dist
+examples/basic/.vitepress/.temp
+examples/basic/public/generated
+tests/.tmp
