@@ -9,6 +9,7 @@ export default tseslint.config(
       'dist',
       'coverage',
       'node_modules',
+      '.vitepress/cache',
       'examples/basic/.vitepress/cache',
       'examples/basic/.vitepress/.temp',
       'examples/basic/.vitepress/dist',

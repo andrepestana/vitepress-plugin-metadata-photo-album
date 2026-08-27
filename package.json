@@ -1,6 +1,6 @@
 {
   "name": "vitepress-plugin-metadata-photo-album",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "VitePress plugin and Vue 3 photo album component powered by EXIF, IPTC, and XMP metadata.",
   "type": "module",
   "license": "MIT",
