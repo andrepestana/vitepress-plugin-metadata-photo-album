@@ -191,7 +191,7 @@ const dialog = ref<HTMLElement>()
 const keyword = ref('')
 const activeSort = ref<PhotoAlbumSort>(props.sort || 'date-desc')
 const touchStartX = ref<number>()
-let originalOverflow = ''
+let originalOverflow: string | undefined
 const albumData = computed(() => albums.value[props.album])
 const keywords = computed(() =>
   Array.from(
@@ -283,7 +283,7 @@ function onOverlayClick(event: MouseEvent) {
   if (!(target instanceof Element)) return
   if (
     target.closest(
-      '.metadata-photo-album__figure, .metadata-photo-album__control'
+      '.metadata-photo-album__figure img, .metadata-photo-album__control'
     )
   )
     return
@@ -350,12 +350,14 @@ function onTouchEnd(event: TouchEvent) {
   }
 }
 function lockScroll() {
+  if (originalOverflow !== undefined) return
   originalOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'
 }
 function unlockScroll() {
-  if (typeof document !== 'undefined')
-    document.body.style.overflow = originalOverflow
+  if (typeof document === 'undefined' || originalOverflow === undefined) return
+  document.body.style.overflow = originalOverflow
+  originalOverflow = undefined
 }
 </script>
 
