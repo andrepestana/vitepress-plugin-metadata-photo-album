@@ -8,3 +8,4 @@ examples/basic/.vitepress/dist
 examples/basic/.vitepress/.temp
 examples/basic/public/generated
 tests/.tmp
+.vitepress/cache

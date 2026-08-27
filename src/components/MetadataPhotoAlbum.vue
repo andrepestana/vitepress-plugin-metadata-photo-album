@@ -89,7 +89,7 @@
       aria-modal="true"
       :aria-label="selected.title"
       tabindex="-1"
-      @click.self="close"
+      @click="onOverlayClick"
     >
       <div class="metadata-photo-album__lightbox">
         <button
@@ -274,8 +274,20 @@ function open(photo: PhotoMetadata, event: MouseEvent) {
 function close() {
   const photo = selected.value
   selected.value = undefined
+  unlockScroll()
   emit('close', photo || null)
   nextTick(() => trigger.value?.focus())
+}
+function onOverlayClick(event: MouseEvent) {
+  const target = event.target
+  if (!(target instanceof Element)) return
+  if (
+    target.closest(
+      '.metadata-photo-album__figure, .metadata-photo-album__control'
+    )
+  )
+    return
+  close()
 }
 function move(offset: number) {
   if (!selected.value || !photos.value.length) return
@@ -352,7 +364,7 @@ function unlockScroll() {
   --album-gap: 1rem;
   --album-radius: 0.7rem;
   --album-grid-min: 14rem;
-  --album-overlay: rgb(10 14 18 / 0.92);
+  --album-overlay: rgb(2 4 6 / 0.97);
   --album-surface: var(--vp-c-bg, #fff);
   --album-text: var(--vp-c-text-1, #20242a);
 }
